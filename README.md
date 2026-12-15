@@ -36,12 +36,12 @@ The calculator determines the maximum deflection of simply supported and cantile
 - Calculates maximum deflection only.
 - Supports selected standard loading conditions.
 - Deflection at arbitrary positions is not implemented yet.
-- 
+  
 ## Future Improvements
 - Deflection at specified positions.
 - Additional loading conditions.
 - Improved user interface.
-- 
+
   ## Project Status
 
 Version 1.0 – Initial implementation. Further improvements are planned.
