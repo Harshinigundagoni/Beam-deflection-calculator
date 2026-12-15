@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>DEFLECCTION CALCULATOR</title>
+    </head>
+    <body>
+        <h1>Beam Deflection Caluculator</h1>
+        <h2>Beamtype</h2>
+        <select id="beamtype">
+            <option value="simply">simply supported</option>
+             <option value="cantilever">cantilever</option>
+            </select>
+        
+            <h2>Loadtype</h2>
+            <select id="loadtype">
+                <option value="pointload">pointload</option>
+                <option value="udl">uniformly distributed load</option>
+                <option value="uvl">uniformly varying load</option>
+            </select>
+             <h2>Loadposition</h2>
+             <select id="loadpositiontype">
+             <option value="centre">centre of beam</option>
+             <option value="end">free end(cantilever only)</option>
+             <option value="specified">specified position</option>
+             </select>
+             <h2>Beamproperties</h2>
+             <label>Beam length (L) in meters:</label>
+             <input type="number" id="beamlength" step="any" min="0">
+             <br><br>
+             <label>Youngs modulus (Y) in GPa:</label>
+             <input type="number" id="youngsmodulus" step="any" min="0">
+             <br><br>
+             <label>Moment of inertia (M) in m*4:</label>
+             <input type="number" id="momentofinertia" step="any" min="0">
+             <br><br>
+             <h2>Loading</h2>
+             <label>Point load (P) in kN:</label>
+             <input type="number" id="pointload" step="any" min="0">
+             <br><br>
+             <label>UDL (W) in kN/m:</label>
+             <input type="number" id="UDL" step="any" min="0">
+             <br><br>
+             <label>Maximum UVL Intensity (v) in kN/m:</label>
+             <input type="number" id="UVL" step="any" min="0">
+             <br><br>
+             <label>Load position (a) from fixed/left end,in meters:</label>
+             <input type="number" id="loadposition" step="any" min="0">
+             <br><br>
+             <button id="calculate">Calculate Deflection</button>
+             <h2>result</h2>
+             <p id="result">Maximum Deflection:</p>
+             <script>
+             document.getElementById("calculate").addEventListener("click", function () {
+            var beamtype = document.getElementById("beamtype").value;
+            var loadtype = document.getElementById("loadtype").value;
+            var positiontype = document.getElementById("loadpositiontype").value;
+            var L = Number(document.getElementById("beamlength").value);
+            var E = Number(document.getElementById("youngsmodulus").value);
+            var I = Number(document.getElementById("momentofinertia").value);
+            var P = Number(document.getElementById("pointload").value);
+            var w = Number(document.getElementById("UDL").value);
+            var v = Number(document.getElementById("UVL").value);
+            var a = Number(document.getElementById("loadposition").value);
+            var output = document.getElementById("result");
+            if (isNaN(L) ||isNaN(E)||isNaN(I)||L<=0||E<=0||I<=0){
+                alert("Please enter valid positive values for  beamlength,youngs modulus and moment of inertia");
+                return;
+            }
+            P = P*1000;
+            E = E*1000000000;
+            w = w*1000;
+            v = v*1000;
+            var deflection = 0;
+            if(beamtype==="simply"&&loadtype==="pointload"&&positiontype==="centre" ){
+            deflection= (P*L*L*L)/(48*E*I)
+            }
+            output.textContent="Maximum Deflection"+deflection +"meters";
+            if(beamtype==="cantilever"&&loadtype==="pointload"&&positiontype==="end"){
+            deflection= (P*L*L*L)/(3*E*I)
+            }
+            output.textContent="Maximum Deflection"+deflection+"meters";
+            if (beamtype==="simply"&&loadtype==="udl"){
+            deflection = (5 * w * L * L * L * L) / (384 * E * I);
+            }
+            output.textContent="Maximum Deflection"+deflection+"meters";
+            if(beamtype==="cantilever"&&loadtype=="udl"){
+            deflection= (w*L*L*L*L)/(8*E*I)
+            }
+            output.textContent="Maximum Deflection"+deflection+"meters";
+            if (beamtype === "simply" && loadtype === "uvl") {
+            deflection = (0.006522 * v * L * L * L * L) / (E * I);
+            }
+            output.textContent="Maximum Deflection"+deflection+"meters";
+            if (beamtype === "cantilever" && loadtype === "uvl") {
+            deflection = (11 * v * L * L * L * L) / (120 * E * I);
+            }
+            output.textContent="Maximum Deflection"+deflection+"meters";
+            });
+        </script>
+        </body>
+        </html>
